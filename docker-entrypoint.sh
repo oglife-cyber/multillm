@@ -30,7 +30,7 @@ ensure_owned() {
   fi
 }
 
-# MultiLLM: Deplexo (and Render disks) mount the writable volume at /data.
+# MultiLLM: if a writable /data volume exists, keep the database there.
 if [ -z "$FREEAPI_DB_PATH" ] && [ -d /data ]; then
   export FREEAPI_DB_PATH=/data/multillm.db
 fi
