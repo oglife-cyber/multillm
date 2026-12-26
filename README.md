@@ -22,14 +22,18 @@ You need Docker (or Node.js 20.18+ to run it without Docker).
 
        docker build -t multillm .
 
-2. Run it. The app listens on port **3001** and stores its data in `/data`:
+2. Create an encryption key once and save it somewhere safe (for example a password manager). Use the same key every time you run the app:
+
+       openssl rand -hex 32
+
+3. Run it. The app listens on port **3001** and stores its data in `/data`:
 
        docker run -d -p 3001:3001 \
          -v multillm-data:/data \
-         -e ENCRYPTION_KEY=$(openssl rand -hex 32) \
+         -e ENCRYPTION_KEY=paste-your-saved-key-here \
          multillm
 
-3. Open `http://YOUR-SERVER:3001` in a browser.
+4. Open `http://YOUR-SERVER:3001` in a browser.
 
 To use another port, set `PORT` (for example `-e PORT=8080 -p 8080:8080`). Put it behind HTTPS if it is reachable from the internet.
 
@@ -70,16 +74,9 @@ Routing order can be changed on the Fallback page.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `3001` | Port the server listens on |
-| `ENCRYPTION_KEY` | created on first run | 64 hex characters, encrypts stored keys |
+| `ENCRYPTION_KEY` | created on first run if unset | 64 hex characters, encrypts stored keys. Keep it the same across restarts |
 | `FREEAPI_DB_PATH` | `/data/multillm.db` in Docker | Where the database file lives |
 
 ## Keeping data
 
 Data lives in the `/data` directory. Mount a volume there (as in the command above) so it survives container restarts and updates. Back up that volume and your `ENCRYPTION_KEY` together.
-
-## Development
-
-    npm ci
-    npm run dev
-
-The dashboard runs on the client dev server and the API on port 3001.
