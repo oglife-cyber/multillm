@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: multillm
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/ping
+    envVars:
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      # Free plan has no disk: put your admin login and provider keys here so
+      # they come back after every restart (format in README.md).
+      - key: FREEAPI_CONFIG_JSON
+        sync: false
