@@ -1,0 +1,30 @@
+name: Windows exe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['release/**', 'desktop-exe/**', '.github/workflows/windows-exe.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+      - run: node desktop-exe/build.cjs "$(node -p process.execPath)" Multillm.exe
+      - run: bash desktop-exe/smoke-test.sh
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 Multillm.exe --clobber
+          else
+            gh release create v1.0.0 Multillm.exe --title Multillm --notes-file desktop-exe/RELEASE.md
+          fi
