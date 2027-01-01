@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DhB3RCMG.js";import{t}from"./media-models-DS6obEP-.js";var n=e();function r(){return(0,n.jsx)(t,{modality:`video`})}export{r as default};
